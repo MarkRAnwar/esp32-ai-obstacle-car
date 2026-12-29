@@ -1,0 +1,22 @@
+{
+  "name": "ESP32-CAM (AI-Thinker)",
+  "author": "ESP32 AI Car",
+  "pins": [
+    "5V",
+    "GND",
+    "D12",
+    "D13",
+    "D15",
+    "D14",
+    "D2",
+    "D4",
+    "3V3",
+    "IO16",
+    "IO0",
+    "GND2",
+    "VCC",
+    "U0R",
+    "U0T",
+    "GND3"
+  ]
+}

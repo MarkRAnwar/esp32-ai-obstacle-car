@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ML weights, datasets & OpenVINO exports
+*.pt
+*.onnx
+*.bin
+*.xml
+*_openvino_model/
+pc_ai_dashboard/models/
+pc_ai_dashboard/snapshots/
+pc_ai_dashboard/dataset/
+pc_ai_dashboard/fonts/
+colab/upload_to_drive/
+
+# Large media & simulation outputs
+*.mp4
+*.mov
+*.avi
+*.raw
+*.wav
+*.log
+
+# Node & IDE
+node_modules/
+.theia/
+.vscode/
+~$*
+.DS_Store
+Thumbs.db
+
+# Third-party/generated CAD exports
+cad_solidworks/releases/
+cad_solidworks/internet_sources/
+cad_solidworks/online_parts/
+cad_solidworks/stl_3d_print/esp32_4wd_car_complete.STL
+3d_circuit_viewer/exports/
+3d_circuit_viewer/models/glb/
+3d_circuit_viewer/models/step/

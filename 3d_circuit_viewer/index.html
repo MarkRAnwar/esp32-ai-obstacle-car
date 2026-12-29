@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>ESP32 + ESP32-CAM 4WD AI Car — 1:1 3D Circuit Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="viewport-root">
+    <div id="canvas-wrap" aria-label="Interactive 3D Circuit Model"></div>
+
+    <!-- Compact Top Title & Camera Presets Pill -->
+    <header class="hud-top">
+      <div class="brand-badge">
+        <span class="dot-live" aria-hidden="true"></span>
+        <div>
+          <h1>4WD ESP32 + ESP32-CAM AI Car</h1>
+          <p class="subtitle">1:1 Millimeter CAD Circuit &amp; Pin-to-Pin Harness</p>
+        </div>
+      </div>
+
+      <div class="camera-strip" role="group" aria-label="Camera views">
+        <button type="button" data-cam="studio" aria-pressed="true">3/4 Studio</button>
+        <button type="button" data-cam="top" aria-pressed="false">Top Wiring</button>
+        <button type="button" data-cam="turret" aria-pressed="false">Front Turret</button>
+        <button type="button" data-cam="esp_l298" aria-pressed="false">ESP32 + L298N</button>
+        <button type="button" data-cam="divider" aria-pressed="false">1k/2k Divider</button>
+      </div>
+    </header>
+
+    <!-- Primary Floating Control Toolbar (Modern Web Guidance accessible toolbar) -->
+    <div id="main-toolbar" class="hud-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="3D Circuit Controls" aria-controls="canvas-wrap">
+      <div role="group" aria-label="Assembly mode">
+        <button type="button" id="btn-mode-chassis" data-mode="chassis" aria-pressed="true" title="4WD Car Assembly">4WD Car</button>
+        <button type="button" id="btn-mode-workbench" data-mode="workbench" aria-pressed="false" title="Flat ESD Workbench Mat">Workbench</button>
+      </div>
+
+      <span role="separator" aria-orientation="vertical"></span>
+
+      <div role="group" aria-label="Wire filter">
+        <button type="button" data-filter="all" aria-pressed="true">All Nets</button>
+        <button type="button" data-filter="power" aria-pressed="false">Power</button>
+        <button type="button" data-filter="motor_ctrl" aria-pressed="false">Motor Ctrl</button>
+        <button type="button" data-filter="motors" aria-pressed="false">4WD Motors</button>
+        <button type="button" data-filter="ultrasonic" aria-pressed="false">Ultrasonic</button>
+        <button type="button" data-filter="servo_cam" aria-pressed="false">Servo &amp; CAM</button>
+      </div>
+
+      <span role="separator" aria-orientation="vertical"></span>
+
+      <div role="group" aria-label="View options">
+        <button type="button" id="btn-labels" aria-pressed="true" title="Toggle 3D pin and module callouts">Pin Labels</button>
+        <button type="button" id="btn-animate" aria-pressed="false" title="Sweep SG90 pan turret and spin 4WD wheels">Animate Demo</button>
+        <button type="button" id="btn-drawer" popovertarget="wiring-drawer" aria-expanded="false" aria-controls="wiring-drawer" title="Open full wiring table and BOM">Wiring &amp; BOM</button>
+        <button type="button" id="btn-export" class="btn-accent" title="Export full 1:1 3D circuit as .GLB">Export .GLB</button>
+      </div>
+    </div>
+
+    <!-- Floating Inspector Card (shows hovered/clicked wire or module) -->
+    <aside id="inspector-card" class="inspector-card" hidden>
+      <div class="inspector-head">
+        <span id="insp-swatch" class="swatch"></span>
+        <span id="insp-category" class="insp-cat">WIRE</span>
+        <button type="button" id="insp-close" aria-label="Close inspector">×</button>
+      </div>
+      <h2 id="insp-title">—</h2>
+      <p id="insp-signal" class="insp-signal">—</p>
+      <p id="insp-note" class="insp-note">—</p>
+    </aside>
+
+    <!-- Collapsible Popover Side Drawer for Complete Wiring Table & BOM -->
+    <aside id="wiring-drawer" popover="auto" aria-label="Wiring Table and Bill of Materials">
+      <div class="drawer-header">
+        <div>
+          <h2>1:1 Pin-to-Pin Wiring Table</h2>
+          <p>Click any connection to isolate and inspect it in 3D</p>
+        </div>
+        <button type="button" popovertarget="wiring-drawer" popovertargetaction="hide" aria-label="Close drawer">×</button>
+      </div>
+      <div id="wire-list" class="wire-list"></div>
+    </aside>
+
+    <!-- Live region for screen-reader and export status feedback -->
+    <p id="status-banner" class="status-pill" role="status" aria-live="polite">Loading 1:1 CAD models…</p>
+  </main>
+
+  <script type="module" src="./src/viewer.js"></script>
+</body>
+</html>

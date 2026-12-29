@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "author": "ESP32 AI Obstacle Car",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 100,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "chip-l298n",
+      "id": "l298n",
+      "top": 140,
+      "left": -140,
+      "attrs": {}
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motor_fl",
+      "top": 20,
+      "left": -390,
+      "attrs": {}
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motor_rl",
+      "top": 110,
+      "left": -390,
+      "attrs": {}
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motor_fr",
+      "top": 230,
+      "left": -390,
+      "attrs": {}
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motor_rr",
+      "top": 320,
+      "left": -390,
+      "attrs": {}
+    },
+    {
+      "type": "chip-battery-18650",
+      "id": "bat",
+      "top": 470,
+      "left": -380,
+      "attrs": {}
+    },
+    {
+      "type": "chip-buck-5v",
+      "id": "buck",
+      "top": 470,
+      "left": -140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -60,
+      "left": 480,
+      "attrs": {
+        "distance": "80"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_1k",
+      "top": 135,
+      "left": 430,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_2k",
+      "top": 195,
+      "left": 430,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 250,
+      "left": 500,
+      "attrs": {
+        "horn": "double"
+      }
+    },
+    {
+      "type": "chip-esp32-cam",
+      "id": "cam",
+      "top": 430,
+      "left": 500,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:D25", "l298n:ENA", "purple", [ "h-40", "v0" ] ],
+    [ "esp:D26", "l298n:IN1", "blue", [ "h-50", "v0" ] ],
+    [ "esp:D27", "l298n:IN2", "cyan", [ "h-60", "v0" ] ],
+    [ "esp:D14", "l298n:IN3", "green", [ "h-70", "v0" ] ],
+    [ "esp:D13", "l298n:IN4", "yellow", [ "h-80", "v0" ] ],
+    [ "esp:D33", "l298n:ENB", "orange", [ "h-90", "v0" ] ],
+
+    [ "l298n:OUT1", "motor_fl:M+", "red", [ "h-40" ] ],
+    [ "l298n:OUT2", "motor_fl:M-", "black", [ "h-50" ] ],
+    [ "l298n:OUT1", "motor_rl:M+", "red", [ "h-60" ] ],
+    [ "l298n:OUT2", "motor_rl:M-", "black", [ "h-70" ] ],
+    [ "l298n:OUT3", "motor_fr:M+", "red", [ "h-60" ] ],
+    [ "l298n:OUT4", "motor_fr:M-", "black", [ "h-70" ] ],
+    [ "l298n:OUT3", "motor_rr:M+", "red", [ "h-40" ] ],
+    [ "l298n:OUT4", "motor_rr:M-", "black", [ "h-50" ] ],
+
+    [ "esp:D18", "servo1:PWM", "orange", [ "h40", "v70" ] ],
+    [ "buck:OUT+", "servo1:V+", "red", [ "h180", "v-160" ] ],
+    [ "esp:GND.1", "servo1:GND", "black", [ "h20", "v140" ] ],
+
+    [ "esp:D5", "ultrasonic:TRIG", "blue", [ "h50", "v-100" ] ],
+    [ "ultrasonic:ECHO", "r_1k:1", "green", [ "v30", "h-60" ] ],
+    [ "r_1k:2", "esp:D19", "green", [ "h-30", "v0" ] ],
+    [ "esp:D19", "r_2k:1", "gold", [ "h30", "v0" ] ],
+    [ "r_2k:2", "esp:GND.1", "black", [ "h-20", "v-80" ] ],
+    [ "buck:OUT+", "ultrasonic:VCC", "red", [ "h220", "v-450" ] ],
+    [ "esp:GND.1", "ultrasonic:GND", "black", [ "h70", "v-70" ] ],
+
+    [ "bat:BAT+", "l298n:12V", "red", [ "h80", "v-250" ] ],
+    [ "bat:BAT+", "buck:IN+", "red", [ "h60", "v0" ] ],
+    [ "bat:BAT-", "buck:IN-", "black", [ "h60", "v0" ] ],
+    [ "bat:BAT-", "l298n:GND_M", "black", [ "h40", "v-220" ] ],
+    [ "buck:OUT-", "l298n:GND", "black", [ "h20", "v-200" ] ],
+    [ "l298n:GND", "esp:GND.2", "black", [ "h30", "v-100" ] ],
+    [ "esp:GND.1", "cam:GND", "black", [ "h10", "v310" ] ],
+    [ "buck:OUT+", "esp:VIN", "red", [ "h110", "v-360" ] ],
+    [ "buck:OUT+", "cam:5V", "red", [ "h180", "v-30" ] ]
+  ],
+  "dependencies": {}
+}

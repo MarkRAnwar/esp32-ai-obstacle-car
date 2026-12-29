@@ -1,0 +1,8 @@
+{
+  "name": "DC Gear Motor",
+  "author": "ESP32 AI Car",
+  "pins": [
+    "M+",
+    "M-"
+  ]
+}

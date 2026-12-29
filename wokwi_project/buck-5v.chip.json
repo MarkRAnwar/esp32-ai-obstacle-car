@@ -1,0 +1,10 @@
+{
+  "name": "MP1584 5V Buck",
+  "author": "ESP32 AI Car",
+  "pins": [
+    "IN+",
+    "IN-",
+    "OUT-",
+    "OUT+"
+  ]
+}

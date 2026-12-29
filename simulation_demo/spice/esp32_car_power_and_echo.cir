@@ -1,0 +1,59 @@
+* ESP32 + ESP32-CAM 4WD AI Obstacle Car - Power, Echo Divider & L298N PWM Transient
+* Real Native LTspice 24.1 Transient Simulation (24 ms maneuver electrical window)
+.options method=gear plotwinsize=0
+
+* 1. 2x 18650 Li-ion Battery Pack (7.8V nominal under load, 120 mOhm internal ESR)
+Vbat bat_raw 0 7.8
+Rbat_esr bat_raw vbat 0.12
+Cbat_bulk vbat 0 100u
+
+* 2. LM2596S 5.0V Buck Converter Output LC Stage + Dynamic Robot Loads
+Vbuck_reg buck_sw 0 5.03
+Rlbuck_dcr buck_sw buck_l_in 0.085
+Lbuck buck_l_in rail_5v 33u
+Rcbuck_esr rail_5v cap_node 0.09
+Cbuck_out cap_node 0 220u
+
+* Base load: ESP32 (95mA) + ESP32-CAM SoftAP (115mA) + HC-SR04 (15mA) = 225mA -> 22.2 Ohm
+Rload_base rail_5v 0 22.2
+
+* Dynamic Load 1: ESP32-CAM JPEG Capture + Wi-Fi TX burst (t = 5.5ms .. 9.5ms, +280mA)
+Icam_burst rail_5v 0 PULSE(0 0.28 5.5m 60u 60u 4.0m 30m)
+
+* Dynamic Load 2: SG90 Pan Servo sweep current spike (t = 12.5ms .. 19.5ms, +420mA)
+Iservo_pan rail_5v 0 PULSE(0 0.42 12.5m 180u 180u 7.0m 30m)
+
+* 3. HC-SR04 Ultrasonic ECHO (5.0V, 1446us = 24.8cm obstacle) -> 1k + 2k Divider -> ESP32 GPIO 19
+Vecho echo_5v 0 PULSE(0 5.0 2.0m 1u 1u 1.446m 6.0m)
+Rdiv_1k echo_5v gpio19_echo 1000
+Rdiv_2k gpio19_echo 0 2000
+Cgpio19_pad gpio19_echo 0 15p
+
+* 4. L298N Dual H-Bridge 1 kHz PWM Motor Stage (Parallel Left TT Motors: R=2.4 Ohm, L=1.2mH)
+Vpwm_cruise pwm_c 0 PULSE(0 3.3 0 2u 2u 686u 1000u)
+Vgate_cruise en_c 0 PULSE(1 0 5.2m 10u 10u 20m 30m)
+Vpwm_turn pwm_t 0 PULSE(0 3.3 15.5m 2u 2u 902u 1000u)
+Vgate_turn en_t 0 PULSE(0 1 15.5m 10u 10u 10m 30m)
+
+Bbridge mot_p 0 V=max(0, (V(vbat)-1.45) * ( (V(pwm_c)>1.65)*V(en_c) + (V(pwm_t)>1.65)*V(en_t) ))
+Dfreewheel 0 mot_p DFAST
+.model DFAST D(Is=1e-12 Rs=0.05)
+
+Rmot_arm mot_p mot_mid 2.4
+Lmot_arm mot_mid mot_bemf 1.2m
+Vbemf mot_bemf 0 PWL(0 1.6 5.2m 1.85 6.8m 0.0 15.5m 0.0 19.0m 2.1 24m 2.35)
+
+Bbat_mot_load vbat 0 I=max(0, I(Rmot_arm) * ((V(mot_p)>0.2) ? 1 : 0))
+
+.tran 0 24m 0 8u
+
+.meas TRAN vbat_min MIN V(vbat)
+.meas TRAN v5v_avg AVG V(rail_5v)
+.meas TRAN v5v_min MIN V(rail_5v)
+.meas TRAN v5v_max MAX V(rail_5v)
+.meas TRAN vgpio19_max MAX V(gpio19_echo)
+.meas TRAN vgpio19_plat FIND V(gpio19_echo) AT=2.7m
+.meas TRAN imot_cruise_avg AVG I(Rmot_arm) FROM=1m TO=5m
+.meas TRAN imot_turn_peak MAX I(Rmot_arm) FROM=15.5m TO=23.5m
+
+.end

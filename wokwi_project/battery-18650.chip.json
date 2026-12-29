@@ -1,0 +1,8 @@
+{
+  "name": "2x 18650 Li-ion Pack",
+  "author": "ESP32 AI Car",
+  "pins": [
+    "BAT+",
+    "BAT-"
+  ]
+}

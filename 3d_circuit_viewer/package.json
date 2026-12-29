@@ -1,0 +1,16 @@
+{
+  "name": "esp32-ai-obstacle-car-3d-circuit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "download": "node scripts/download_cad.mjs",
+    "convert": "node scripts/convert_step_to_glb.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "occt-import-js": "0.0.23",
+    "three": "0.187.0"
+  }
+}

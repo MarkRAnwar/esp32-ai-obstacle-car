@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>ESP32 + ESP32-CAM 4WD AI Car — Minimalist Physics &amp; SPICE Cinema</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07090d;
+      color: #eef2f7;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .stage-wrap {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    }
+    #master-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #0a0d12;
+    }
+    .transport-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(13, 17, 24, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      opacity: 0.18;
+      transition: opacity 180ms ease;
+      z-index: 20;
+    }
+    .transport-bar:hover,
+    .transport-bar:focus-within {
+      opacity: 1;
+    }
+    body.is-recording .transport-bar {
+      opacity: 0.92;
+    }
+    .transport-bar button {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f1f5f9;
+      font: inherit;
+      font-weight: 550;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .transport-bar button[aria-pressed="true"] {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+    #scrubber {
+      width: 180px;
+      accent-color: #38bdf8;
+    }
+    #rec-status {
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="master-canvas" width="1920" height="1080"></canvas>
+  </div>
+
+  <div class="transport-bar" role="toolbar" aria-label="Simulation playback controls">
+    <button type="button" id="btn-play" aria-pressed="true">Pause</button>
+    <input type="range" id="scrubber" min="0" max="959" value="0" aria-label="Simulation timeline" />
+    <button type="button" id="btn-director" aria-pressed="true">Auto Director</button>
+    <a href="./index.html" style="color:#bae6fd;text-decoration:none;padding:0 6px;">3D Wiring Studio →</a>
+    <span id="rec-status" role="status">Initializing simulation…</span>
+  </div>
+
+  <script type="module" src="./src/sim_cinema.js"></script>
+</body>
+</html>
